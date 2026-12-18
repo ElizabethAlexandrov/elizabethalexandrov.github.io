@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>Elizabeth Alexandrov</title>
+<link>https://elizabethalexandrov.github.io/articles/</link>
+<atom:link href="https://elizabethalexandrov.github.io/articles/index.xml" rel="self" type="application/rss+xml"/>
+<description>Quantitative finance notes: portfolio theory, derivatives pricing, risk and machine learning, with reproducible Python.</description>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Welcome</title>
+  <dc:creator>Elizabeth Alexandrov</dc:creator>
+  <link>https://elizabethalexandrov.github.io/articles/welcome/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p>This site is where I write up quantitative finance topics I have worked through: portfolio theory, option pricing, market risk and machine learning. Each article starts from a practical question, explains the idea, and links to code that reproduces every number.</p>
+<p>The first series starts with the foundations: the efficient frontier, binomial option pricing, Expected Shortfall and Value at Risk backtesting.</p>
+
+
+<!-- -->
+
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@online{alexandrov2026,
+  author = {Alexandrov, Elizabeth},
+  title = {Welcome},
+  date = {2026-12-18},
+  url = {https://elizabethalexandrov.github.io/articles/welcome/},
+  langid = {en}
+}
+</code></pre></div><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-alexandrov2026" class="csl-entry quarto-appendix-citeas">
+Alexandrov, Elizabeth. 2026. <span>“Welcome.”</span> December 18. <a href="https://elizabethalexandrov.github.io/articles/welcome/">https://elizabethalexandrov.github.io/articles/welcome/</a>.
+</div></div></section></div> ]]></description>
+  <category>news</category>
+  <guid>https://elizabethalexandrov.github.io/articles/welcome/</guid>
+  <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>

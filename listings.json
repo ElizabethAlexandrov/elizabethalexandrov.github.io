@@ -1,0 +1,14 @@
+[
+  {
+    "listing": "/articles/index.html",
+    "items": [
+      "/articles/welcome/index.html"
+    ]
+  },
+  {
+    "listing": "/index.html",
+    "items": [
+      "/articles/welcome/index.html"
+    ]
+  }
+]

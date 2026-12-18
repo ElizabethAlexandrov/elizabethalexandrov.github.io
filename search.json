@@ -1,0 +1,58 @@
+[
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Each project is a standalone GitHub repository with a README, tests and one notebook that reproduces the related article.\n\n\n\n\n\n\n\n\n\nProject\nTopic\nArticle\nCode\n\n\n\n\nEfficient frontier from first principles\nPortfolio theory\nComing soon\nComing soon\n\n\nBinomial option pricing and convergence\nDerivatives\nComing soon\nComing soon\n\n\nVaR and Expected Shortfall backtesting\nMarket risk\nComing soon\nComing soon"
+  },
+  {
+    "objectID": "articles/welcome/index.html",
+    "href": "articles/welcome/index.html",
+    "title": "Welcome",
+    "section": "",
+    "text": "This site is where I write up quantitative finance topics I have worked through: portfolio theory, option pricing, market risk and machine learning. Each article starts from a practical question, explains the idea, and links to code that reproduces every number.\nThe first series starts with the foundations: the efficient frontier, binomial option pricing, Expected Shortfall and Value at Risk backtesting.\n\n\n\n\n\nCitationBibTeX citation:@online{alexandrov2026,\n  author = {Alexandrov, Elizabeth},\n  title = {Welcome},\n  date = {2026-12-18},\n  url = {https://elizabethalexandrov.github.io/articles/welcome/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nAlexandrov, Elizabeth. 2026. “Welcome.” December 18. https://elizabethalexandrov.github.io/articles/welcome/."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I’m a finance and operations professional in New York with a background in mathematics. I hold an Honors BSc in Mathematics from the University of Toronto and the Certificate in Quantitative Finance (CQF), completed in 2025.\nIn my day job in broker-dealer operations, I turn manual, error-prone processes into automated workflows, building production tools in Python, Google Apps Script, VBA and AI agents. Before that I worked as a financial analyst at GTS Securities and as a financial and operations analyst at Teal Communications.\nThis site is where I work through quantitative finance in public: portfolio theory, derivatives pricing, market risk and machine learning, each article backed by code you can run. Outside work you’ll find me lifting, hiking, skiing, gardening, or practicing my French and Russian."
+  },
+  {
+    "objectID": "about.html#skills",
+    "href": "about.html#skills",
+    "title": "About",
+    "section": "Skills",
+    "text": "Skills\n\nQuantitative finance: portfolio optimization, Black-Litterman, factor models, Monte Carlo and lattice pricing, VaR and Expected Shortfall, GARCH\nMachine learning: scikit-learn, SVM, ensembles, time-series cross-validation\nProgramming: Python (NumPy, pandas, SciPy, statsmodels, PyPortfolioOpt), R, Google Apps Script, VBA, API integrations, AI agents (Claude, Gemini)\nLicenses: FINRA Series 99 and SIE"
+  },
+  {
+    "objectID": "about.html#education-and-credentials",
+    "href": "about.html#education-and-credentials",
+    "title": "About",
+    "section": "Education and credentials",
+    "text": "Education and credentials\n\nCertificate in Quantitative Finance (CQF), 2025\nHonors BSc, Mathematics (minor in Statistics and Philosophy), University of Toronto, 2022"
+  },
+  {
+    "objectID": "articles/index.html",
+    "href": "articles/index.html",
+    "title": "Articles",
+    "section": "",
+    "text": "Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\nWelcome\n\n\n\nnews\n\n\n\n\nWhat this site is for and what is coming next.\n\n\n\n\n\n\nDec 18, 2026\n\n1 min\n\n\n\n\nNo matching items\nCitationBibTeX citation:@online{alexandrov,\n  author = {Alexandrov, Elizabeth},\n  title = {Articles},\n  url = {https://elizabethalexandrov.github.io/articles/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nAlexandrov, Elizabeth. n.d. “Articles.” https://elizabethalexandrov.github.io/articles/."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Elizabeth Alexandrov 314",
+    "section": "",
+    "text": "Quantitative finance, written out step by step, with code you can run.\nI work in finance and operations in New York and hold the Certificate in Quantitative Finance (CQF, 2025). This site collects articles on portfolio construction, derivatives pricing, market risk and machine learning for finance. Every article links to a GitHub repository that reproduces its charts from public data."
+  },
+  {
+    "objectID": "index.html#recent-articles",
+    "href": "index.html#recent-articles",
+    "title": "Elizabeth Alexandrov 314",
+    "section": "Recent articles",
+    "text": "Recent articles\n\n\n\n\n\nWelcome\n\n\n\nWhat this site is for and what is coming next.\n\n\n\n\n\n\nDec 18, 2026\n\n1 min\n\n\n\n\nNo matching items"
+  }
+]
