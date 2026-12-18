@@ -23,6 +23,6 @@ One-time setup: in the repository's Settings > Pages, set Source to "Deploy from
 GitHub Pages on a free account needs the repository to be public.
 
 ## Custom domain
-After buying the domain, add a `CNAME` file containing it (for example `alexandrov314.com`) to the repository root,
+After buying the domain, add a `CNAME` file containing it (for example `elizabeth314.com`) to the repository root,
 list it under `resources:` in `_quarto.yml`, and set the domain's DNS as described in
 https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site

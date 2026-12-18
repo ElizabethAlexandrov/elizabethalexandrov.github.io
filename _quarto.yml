@@ -7,7 +7,7 @@ project:
 website:
   title: "Elizabeth Alexandrov"
   description: "Quantitative finance notes: portfolio theory, derivatives pricing, risk and machine learning, with reproducible Python."
-  site-url: "https://elizabethalexandrov.github.io"
+  site-url: "https://elizabethalexandrov.github.io"   # change to https://elizabeth314.com once the domain is live
   repo-url: "https://github.com/ElizabethAlexandrov/elizabethalexandrov.github.io"
   open-graph: true
   navbar:
