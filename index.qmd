@@ -18,7 +18,7 @@ listing:
 [Quantitative finance, written out step by step, with code you can run.]{.tagline}
 :::
 
-I hold the Certificate in Quantitative Finance (CQF, June 2024). This site collects
+I work in finance and operations in New York and hold the Certificate in Quantitative Finance (CQF, 2025). This site collects
 articles on portfolio construction, derivatives pricing, market risk and machine learning
 for finance. Every article links to a GitHub repository that reproduces its charts from
 public data.

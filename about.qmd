@@ -11,20 +11,33 @@ about:
       href: https://github.com/ElizabethAlexandrov
     - icon: linkedin
       text: LinkedIn
-      href: https://www.linkedin.com/   # TODO
+      href: https://www.linkedin.com/in/elizabeth-alexandrov/
     - icon: envelope
       text: Email
-      href: mailto:you@example.com      # TODO: a contact address you are happy to publish
+      href: mailto:elizabethalexandrov314@gmail.com
 ---
 
-<!-- TODO: replace with your own bio, 3 to 5 sentences. -->
+I'm a finance and operations professional in New York with a background in mathematics.
+I hold an Honors BSc in Mathematics from the University of Toronto and the
+**Certificate in Quantitative Finance (CQF)**, completed in 2025.
 
-I work at the intersection of finance and code. I completed the
-**Certificate in Quantitative Finance (CQF)** in June 2024, covering stochastic calculus,
-portfolio and risk management, derivatives pricing, machine learning and fixed income.
+In my day job in broker-dealer operations, I turn manual, error-prone processes into
+automated workflows, building production tools in Python, Google Apps Script, VBA and AI agents.
+Before that I worked as a financial analyst at GTS Securities and as a financial and operations
+analyst at Teal Communications.
+
+This site is where I work through quantitative finance in public: portfolio theory,
+derivatives pricing, market risk and machine learning, each article backed by code you can run.
+Outside work you'll find me lifting, hiking, skiing, gardening, or practicing my French and Russian.
 
 ## Skills
 
-- **Modelling:** portfolio optimisation, Black-Litterman, factor models, Monte Carlo and lattice pricing, VaR and Expected Shortfall, GARCH
+- **Quantitative finance:** portfolio optimization, Black-Litterman, factor models, Monte Carlo and lattice pricing, VaR and Expected Shortfall, GARCH
 - **Machine learning:** scikit-learn, SVM, ensembles, time-series cross-validation
-- **Tools:** Python (NumPy, pandas, SciPy, statsmodels, PyPortfolioOpt), Jupyter, Git
+- **Programming:** Python (NumPy, pandas, SciPy, statsmodels, PyPortfolioOpt), R, Google Apps Script, VBA, API integrations, AI agents (Claude, Gemini)
+- **Licenses:** FINRA Series 99 and SIE
+
+## Education and credentials
+
+- Certificate in Quantitative Finance (CQF), 2025
+- Honors BSc, Mathematics (minor in Statistics and Philosophy), University of Toronto, 2022
