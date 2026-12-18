@@ -1,0 +1,284 @@
+---
+title: "Thousands of random portfolios and the efficient frontier"
+subtitle: "See the shape first, then derive the formula that draws its edge"
+description: "Simulating random portfolios of five ETFs shows the efficient frontier before any algebra. Then the closed-form solution traces the boundary exactly, and the cloud never crosses it."
+date: 2026-12-18
+categories: [portfolio]
+draft: true
+jupyter: python3
+---
+
+Ask a hundred people to build a portfolio from the same five funds and you will get a hundred
+different mixes. A few of them are wasteful: another mix offers the same return with less risk.
+Harry Markowitz's 1952 insight was that the portfolios worth holding all lie on one curve, the
+**efficient frontier**. This article finds that curve twice. First by brute force, simulating
+thousands of random portfolios. Then exactly, with a short piece of linear algebra.
+
+## The data
+
+Five exchange-traded funds stand in for five asset classes. Monthly total returns (prices adjusted
+for dividends) run from January 2011 to December 2025, 180 months, from Yahoo Finance.
+
+| Ticker | Asset class |
+|---|---|
+| SPY | US large-cap stocks |
+| EFA | Developed-market stocks outside North America |
+| AGG | US investment-grade bonds |
+| GLD | Gold |
+| VNQ | US real estate investment trusts |
+
+```{python}
+#| label: setup
+#| code-fold: true
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import yfinance as yf
+
+plt.rcParams.update({
+    "figure.dpi": 150, "axes.spines.top": False, "axes.spines.right": False,
+    "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.8,
+    "axes.edgecolor": "#999999", "axes.labelcolor": "#333333",
+    "xtick.color": "#666666", "ytick.color": "#666666", "font.size": 10,
+})
+BLUE, ORANGE, GRAY, INK = "#257de0", "#f47230", "#b3b3b3", "#191919"
+
+TICKERS = ["SPY", "EFA", "AGG", "GLD", "VNQ"]
+prices = yf.download(TICKERS, start="2010-12-01", end="2026-01-01", interval="1mo",
+                     auto_adjust=True, progress=False)["Close"][TICKERS].dropna()
+returns = prices.pct_change().dropna()
+
+mu = returns.mean() * 12        # annualized expected returns
+cov = returns.cov() * 12        # annualized covariance matrix
+vol = np.sqrt(np.diag(cov))
+
+pd.DataFrame({"Expected return": mu, "Volatility": vol}).style.format("{:.1%}")
+```
+
+Correlations matter as much as the individual numbers. Gold barely moves with US stocks (0.10),
+while the two stock funds move together (0.84). That gap is where diversification comes from.
+
+```{python}
+#| label: corr
+#| code-fold: true
+returns.corr().round(2)
+```
+
+## Experiment 1: random long-only portfolios
+
+A portfolio is a vector of weights $w$ that sums to one. Its expected return and volatility are
+
+$$
+\mu_P = w^\top \mu, \qquad \sigma_P = \sqrt{w^\top \Sigma\, w},
+$$
+
+where $\mu$ holds the assets' expected returns and $\Sigma$ is their **covariance** matrix.
+To start, draw 10,000 long-only portfolios (no short selling) uniformly from all possible mixes,
+using a Dirichlet distribution, and plot each one.
+
+```{python}
+#| label: fig-long-only
+#| fig-cap: "10,000 random long-only portfolios of five ETFs, 2011 to 2025. Each gray dot is one portfolio; the labelled dots are the funds held alone."
+rng = np.random.default_rng(314)
+
+def stats(weights, mu, cov):
+    """Annualized return and volatility for each row of a weight matrix."""
+    port_ret = weights @ mu
+    port_vol = np.sqrt(np.einsum("ij,jk,ik->i", weights, cov, weights))
+    return port_ret, port_vol
+
+w_long = rng.dirichlet(np.ones(len(TICKERS)), size=10_000)
+r_long, v_long = stats(w_long, mu.values, cov.values)
+
+fig, ax = plt.subplots(figsize=(7, 4.5))
+ax.scatter(v_long, r_long, s=4, color=GRAY, alpha=0.5, linewidths=0)
+ax.scatter(vol, mu, s=40, color=INK, zorder=3)
+offsets = {"GLD": (-10, -14), "EFA": (6, -12)}
+for t, x, y in zip(TICKERS, vol, mu):
+    ax.annotate(t, (x, y), xytext=offsets.get(t, (6, 2)), textcoords="offset points", color=INK)
+ax.set_xlabel("Annualized volatility")
+ax.set_ylabel("Annualized expected return")
+ax.xaxis.set_major_formatter("{x:.0%}"); ax.yaxis.set_major_formatter("{x:.0%}")
+ax.set_xlim(0, None); ax.set_ylim(0, None)
+plt.show()
+```
+
+The cloud has a clear shape. Its left edge bends like a bullet: for every level of return there is
+a smallest achievable volatility, and no mix gets past it. Notice also that most of the cloud sits
+to the left of a straight line drawn between any two funds. That bulge is diversification at work:
+combining imperfectly correlated assets gives less risk than the average of their risks.
+
+## Experiment 2: allow short positions
+
+Long-only portfolios hide the full shape. If weights may be negative (selling a fund short to buy
+more of another), the cloud spreads out. Here each portfolio draws four weights at random between
+−1 and 1 and sets the fifth so that the weights sum to one.
+
+```{python}
+#| label: shorts
+w4 = rng.uniform(-1, 1, size=(10_000, len(TICKERS) - 1))
+w_short = np.column_stack([w4, 1 - w4.sum(axis=1)])
+w_short = rng.permuted(w_short, axis=1)       # don't always make the same fund the plug
+r_short, v_short = stats(w_short, mu.values, cov.values)
+```
+
+The edge of this wider cloud is the curve we want. Rather than squint at it, we can solve for it.
+
+## The exact frontier
+
+For a target return $m$, the least risky portfolio solves
+
+$$
+\min_{w}\ \tfrac12\, w^\top \Sigma\, w \quad \text{subject to} \quad w^\top \mu = m,\quad w^\top \mathbf{1} = 1 .
+$$
+
+Setting the gradient of the Lagrangian to zero gives $w^* = \Sigma^{-1}(\lambda \mu + \gamma \mathbf{1})$.
+Substituting back into the two constraints, and writing
+
+$$
+A = \mathbf{1}^\top \Sigma^{-1} \mathbf{1}, \qquad
+B = \mathbf{1}^\top \Sigma^{-1} \mu, \qquad
+C = \mu^\top \Sigma^{-1} \mu, \qquad
+D = AC - B^2,
+$$
+
+the multipliers are $\lambda = (Am - B)/D$ and $\gamma = (C - Bm)/D$, and the frontier's variance is a
+parabola in $m$ (Merton, 1972):
+
+$$
+\sigma^2(m) = \frac{A m^2 - 2 B m + C}{D}.
+$$
+
+Two portfolios on it are worth naming. The **global minimum-variance portfolio** has the lowest risk
+of all, $w_{\text{gmv}} = \Sigma^{-1}\mathbf{1}/A$. The **tangency portfolio** has the highest Sharpe
+ratio for a risk-free rate $r_f$, $w_{\text{tan}} = \Sigma^{-1}(\mu - r_f \mathbf{1}) \,/\, \mathbf{1}^\top \Sigma^{-1}(\mu - r_f \mathbf{1})$.
+Here $r_f$ is the average 3-month Treasury bill yield over the same 15 years, also from Yahoo Finance.
+
+```{python}
+#| label: frontier
+S_inv = np.linalg.inv(cov.values)
+one, m_vec = np.ones(len(TICKERS)), mu.values
+A, B, C = one @ S_inv @ one, one @ S_inv @ m_vec, m_vec @ S_inv @ m_vec
+D = A * C - B**2
+
+def frontier_vol(m):
+    return np.sqrt((A * m**2 - 2 * B * m + C) / D)
+
+w_gmv = S_inv @ one / A
+tbill = yf.download("^IRX", start="2011-01-01", end="2026-01-01", interval="1mo",
+                    auto_adjust=True, progress=False)["Close"]
+rf = float(tbill.mean().iloc[0]) / 100   # quoted in percent
+print(f"Risk-free rate: {rf:.2%}")
+w_tan = S_inv @ (m_vec - rf) / (one @ S_inv @ (m_vec - rf))
+
+weights = pd.DataFrame({"Minimum variance": w_gmv, "Tangency": w_tan}, index=TICKERS)
+summary = pd.DataFrame({
+    "Minimum variance": [w_gmv @ m_vec, np.sqrt(w_gmv @ cov.values @ w_gmv)],
+    "Tangency": [w_tan @ m_vec, np.sqrt(w_tan @ cov.values @ w_tan)],
+}, index=["Expected return", "Volatility"])
+pd.concat([weights, summary]).style.format("{:.1%}")
+```
+
+```{python}
+#| label: fig-frontier
+#| fig-cap: "The closed-form frontier (blue) traces the left edge of 10,000 random portfolios that allow short positions. The solid part is efficient; the dashed part offers less return for the same risk."
+m_grid = np.linspace(-0.05, 0.30, 400)
+m_gmv = B / A
+eff, ineff = m_grid >= m_gmv, m_grid <= m_gmv
+
+fig, ax = plt.subplots(figsize=(7, 4.5))
+ax.scatter(v_short, r_short, s=4, color=GRAY, alpha=0.4, linewidths=0)
+ax.plot(frontier_vol(m_grid[eff]), m_grid[eff], color=BLUE, lw=2)
+ax.plot(frontier_vol(m_grid[ineff]), m_grid[ineff], color=BLUE, lw=2, ls="--")
+sig_tan = np.sqrt(w_tan @ cov.values @ w_tan)
+cml_x = np.linspace(0, 0.30, 50)
+ax.plot(cml_x, rf + (w_tan @ m_vec - rf) / sig_tan * cml_x, color=INK, lw=1, alpha=0.6)
+for w, name in [(w_gmv, "Minimum variance"), (w_tan, "Tangency")]:
+    x, y = np.sqrt(w @ cov.values @ w), w @ m_vec
+    ax.scatter([x], [y], s=50, color=ORANGE, edgecolor="white", linewidth=1.5, zorder=4)
+    ax.annotate(name, (x, y), xytext=(8, -4), textcoords="offset points", color=INK)
+ax.annotate("Capital market line", (0.06, rf + (w_tan @ m_vec - rf) / sig_tan * 0.06),
+            xytext=(-95, 12), textcoords="offset points", color="#666666")
+ax.set_xlim(0, 0.30); ax.set_ylim(-0.05, 0.30)
+ax.set_xlabel("Annualized volatility"); ax.set_ylabel("Annualized expected return")
+ax.xaxis.set_major_formatter("{x:.0%}"); ax.yaxis.set_major_formatter("{x:.0%}")
+plt.show()
+```
+
+The simulation and the formula agree. A quick check confirms no random portfolio beats the frontier:
+
+```{python}
+#| label: check
+gap = v_short - frontier_vol(r_short)
+print(f"Smallest distance from a random portfolio to the frontier: {gap.min():.5f}")
+```
+
+The distance is never negative, so the formula really is the boundary. A brute-force search would
+need millions of draws to get close to the edge, while the formula finds it in one matrix inversion.
+
+## A mistake worth avoiding
+
+Every formula above uses the covariance matrix $\Sigma$, which carries both the volatilities and the
+correlations. It is easy to pass the correlation matrix by accident, since both are square,
+symmetric and the same size. The code still runs, but every risk number becomes nonsense:
+
+```{python}
+#| label: mistake
+corr = returns.corr().values
+right = np.sqrt(w_gmv @ cov.values @ w_gmv)
+wrong = np.sqrt(w_gmv @ corr @ w_gmv)
+print(f"Minimum-variance volatility with the covariance matrix:  {right:.1%}")
+print(f"Same weights with the correlation matrix by mistake:    {wrong:.1%}")
+```
+
+A portfolio that is mostly bonds cannot have 100% volatility. A quick sanity check against the assets'
+own volatilities catches this class of error immediately.
+
+## Limitations
+
+The frontier is only as good as its inputs, and expected returns are hard to estimate. Splitting the
+sample in half shows how much the curve moves with the data window:
+
+```{python}
+#| label: fig-subperiods
+#| fig-cap: "Efficient frontiers estimated on two halves of the sample. Same funds, very different curves."
+fig, ax = plt.subplots(figsize=(7, 4.5))
+for (start, end), color, label in [(("2011", "2018"), GRAY, "2011–2018"),
+                                   (("2019", "2025"), BLUE, "2019–2025")]:
+    sub = returns.loc[start:end]
+    mu_s, S_s = sub.mean().values * 12, np.linalg.inv(sub.cov().values * 12)
+    a, b, c = one @ S_s @ one, one @ S_s @ mu_s, mu_s @ S_s @ mu_s
+    grid = np.linspace(b / a, 0.30, 200)
+    ax.plot(np.sqrt((a * grid**2 - 2 * b * grid + c) / (a * c - b**2)), grid,
+            color=color, lw=2)
+    top = 0.28
+    ax.annotate(label, (np.sqrt((a * top**2 - 2 * b * top + c) / (a * c - b**2)), top),
+                xytext=(8, -4), textcoords="offset points", color=INK)
+ax.set_xlim(0, 0.30); ax.set_ylim(0, 0.30)
+ax.set_xlabel("Annualized volatility"); ax.set_ylabel("Annualized expected return")
+ax.xaxis.set_major_formatter("{x:.0%}"); ax.yaxis.set_major_formatter("{x:.0%}")
+plt.show()
+```
+
+The tangency portfolio above also shows the problem in its weights: about 175% in SPY, funded largely by
+shorting nearly 100% of EFA. The optimizer treats 15 years of sample averages as certain and leans hard on small
+differences between them. That is why practitioners shrink the covariance matrix, cap the weights,
+or start from market equilibrium as the Black-Litterman model does. Those are topics for later
+articles.
+
+## Takeaways
+
+- Random portfolios show the efficient frontier's shape without any theory: a bullet-shaped cloud
+  with a hard left edge.
+- The closed-form solution draws that edge exactly, using three numbers ($A$, $B$, $C$) built from the
+  inverse covariance matrix.
+- The math is the easy part. Estimation error in expected returns dominates, so treat an unconstrained
+  frontier as a picture of the trade-off, not as a trading instruction.
+
+## References
+
+- Markowitz, H. (1952). [Portfolio Selection](https://doi.org/10.2307/2975974). *The Journal of Finance*, 7(1), 77–91.
+- Merton, R. C. (1972). [An Analytic Derivation of the Efficient Portfolio Frontier](https://doi.org/10.2307/2329621). *Journal of Financial and Quantitative Analysis*, 7(4), 1851–1872.
+
+**Data:** Yahoo Finance monthly adjusted prices via the `yfinance` Python package. All code is in this
+page; expand any code block to see it.
