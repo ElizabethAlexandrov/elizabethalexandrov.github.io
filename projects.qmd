@@ -1,0 +1,14 @@
+---
+title: "Projects"
+toc: false
+code-tools: false
+---
+
+Each project is a standalone GitHub repository with a README, tests and one notebook that
+reproduces the related article.
+
+| Project | Topic | Article | Code |
+|---|---|---|---|
+| Efficient frontier from first principles | Portfolio theory | Coming soon | Coming soon |
+| Binomial option pricing and convergence | Derivatives | Coming soon | Coming soon |
+| VaR and Expected Shortfall backtesting | Market risk | Coming soon | Coming soon |

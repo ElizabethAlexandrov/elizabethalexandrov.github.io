@@ -1,0 +1,7 @@
+# Defaults for every article
+author: "Elizabeth Alexandrov"
+toc: true
+code-fold: show
+citation: true
+appendix-style: default
+title-block-banner: true

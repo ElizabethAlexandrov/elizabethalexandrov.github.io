@@ -1,0 +1,30 @@
+---
+title: "About"
+toc: false
+code-tools: false
+about:
+  template: trestles
+  # image: images/profile.jpg   # TODO: add a square headshot, then uncomment
+  links:
+    - icon: github
+      text: GitHub
+      href: https://github.com/ElizabethAlexandrov
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/   # TODO
+    - icon: envelope
+      text: Email
+      href: mailto:you@example.com      # TODO: a contact address you are happy to publish
+---
+
+<!-- TODO: replace with your own bio, 3 to 5 sentences. -->
+
+I work at the intersection of finance and code. I completed the
+**Certificate in Quantitative Finance (CQF)** in June 2024, covering stochastic calculus,
+portfolio and risk management, derivatives pricing, machine learning and fixed income.
+
+## Skills
+
+- **Modelling:** portfolio optimisation, Black-Litterman, factor models, Monte Carlo and lattice pricing, VaR and Expected Shortfall, GARCH
+- **Machine learning:** scikit-learn, SVM, ensembles, time-series cross-validation
+- **Tools:** Python (NumPy, pandas, SciPy, statsmodels, PyPortfolioOpt), Jupyter, Git

@@ -1,0 +1,14 @@
+---
+title: "Welcome"
+description: "What this site is for and what is coming next."
+date: 2026-12-18
+categories: [news]
+draft: false
+---
+
+This site is where I write up quantitative finance topics I have worked through: portfolio
+theory, option pricing, market risk and machine learning. Each article starts from a
+practical question, explains the idea, and links to code that reproduces every number.
+
+The first series starts with the foundations: the efficient frontier, binomial option pricing,
+Expected Shortfall and Value at Risk backtesting.

@@ -1,0 +1,52 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "**/*.qmd"
+
+website:
+  title: "Elizabeth Alexandrov"
+  description: "Quantitative finance notes: portfolio theory, derivatives pricing, risk and machine learning, with reproducible Python."
+  site-url: "https://elizabethalexandrov.github.io"
+  repo-url: "https://github.com/ElizabethAlexandrov/elizabethalexandrov.github.io"
+  open-graph: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: articles/index.qmd
+        text: Articles
+      - href: projects.qmd
+        text: Projects
+      - href: about.qmd
+        text: About
+    right:
+      - icon: github
+        href: https://github.com/ElizabethAlexandrov
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/   # TODO: your LinkedIn URL
+        aria-label: LinkedIn
+      - icon: rss
+        href: articles/index.xml
+        aria-label: RSS
+  page-footer:
+    center: "© 2026 Elizabeth Alexandrov · Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles.scss]
+      dark: [darkly, styles.scss]
+    toc: true
+    code-fold: show
+    code-tools: true
+    code-copy: true
+    html-math-method: mathjax
+    highlight-style: github
+    smooth-scroll: true
+
+execute:
+  freeze: auto   # render notebooks locally; CI reuses the frozen results
+  echo: true
+  warning: false
